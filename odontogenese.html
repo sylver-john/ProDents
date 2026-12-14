@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développement embryonnaire des dents</title>
+<meta name="claude:search" content="Explication animée de l’odontogenèse, le développement embryonnaire d’une dent, en sept étapes : initiation, bourgeon, cupule, cloche, apposition, formation de la racine et éruption. Un schéma en coupe aux couleurs d’une lame histologique se transforme d’une étape à l’autre, avec les structures légendées sur place et un texte explicatif pour chaque étape. On peut lancer la lecture, avancer pas à pas ou faire défiler le développement avec un curseur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#22192b,#f2eaf4);--mut:light-dark(#66596e,#b8aabe);
+--line:light-dark(#eadde9,#3b2e42);--soft:light-dark(#fbeff3,#201722);
+--hd:light-dark(#4b2b74,#2b1a42);--acc:light-dark(#007a74,#3ec3b8);--accInk:light-dark(#ffffff,#08201e);
+--halo:light-dark(#fbe7ed,#3a2533);--cav:light-dark(#fff8fa,#1d1520);
+--mes:light-dark(#f8dce4,#3a2533);--mesC:light-dark(#e3adbe,#5a3849);
+--pap:light-dark(#efb3c5,#5d3047);--papC:light-dark(#c57592,#8c4b6a);
+--epi:light-dark(#8f6dc1,#8d6fc2);--epiD:light-dark(#563a88,#d2bdf3);
+--eoF:light-dark(#ece2f7,#3e3159);--eoC:light-dark(#b49bdb,#7e69ab);--si:light-dark(#c7b1e8,#5b4888);
+--den:light-dark(#d24d77,#e0668e);--odo:light-dark(#8e2850,#f3a3bd);
+--ena:light-dark(#fffbf2,#f6f1e7);--enaE:light-dark(#9d8fae,#b9aacb);
+--bone:light-dark(#efd6b4,#56452f);--boneC:light-dark(#c19c6c,#8d7553);
+--cem:light-dark(#b07a3c,#dcaa6c);--fol:light-dark(#c06890,#d389aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.hd{background:var(--hd);color:#fff;padding-block:clamp(22px,3vw,40px)}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.hd p{margin:10px 0 0;max-width:68ch;color:#e6dcf3}
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{overflow-x:auto;border-radius:14px;background:var(--mes)}
+#sv{display:block;width:100%;min-width:540px;height:auto}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ctl button{height:44px;min-width:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+#play{background:var(--acc);border-color:var(--acc);color:var(--accInk);min-width:124px}
+#play .ip,#play.on .ic{display:none}#play.on .ip{display:block}
+#scrub{flex:1;min-width:150px;height:44px;accent-color:var(--acc);margin:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.steps button{width:100%;min-height:58px;text-align:left;background:none;border:0;border-top:4px solid var(--line);position:relative;padding:8px 2px 4px;color:var(--mut);font:inherit;font-size:13px;line-height:1.25;cursor:pointer}
+.steps button::before{content:"";position:absolute;left:0;top:-4px;height:4px;width:calc(var(--f,0) * 100%);background:var(--acc)}
+.steps b{display:block;font-size:15px;color:var(--ink)}
+.steps button[aria-current] b{color:var(--acc)}
+@media(max-width:760px){.steps{display:flex;overflow-x:auto;padding-bottom:4px}.steps li{flex:none;width:116px}}
+.txt article{max-width:62ch}
+.age{margin:0 0 8px;color:var(--acc);font-weight:700;font-size:15px}
+.txt h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.txt p{margin:0 0 12px}
+.txt ul{margin:0 0 12px;padding-left:1.2em}
+.txt li{margin-bottom:4px}
+.key{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:16px!important}
+.key b{color:var(--acc)}
+.low{background:var(--soft)}
+.low h2{font-size:clamp(28px,3vw,38px)}
+.lead{margin:10px 0 22px;max-width:68ch;color:var(--mut)}
+.fates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.fates{grid-template-columns:minmax(0,1fr)}}
+.fates article{background:var(--bg);border-radius:14px;padding:20px}
+.fates h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.fates h3::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--c)}
+.o{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.ch{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ch li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:15px}
+.ch span{background:var(--soft);border-radius:8px;padding:4px 9px}
+.ch span:last-child{background:var(--acc);color:var(--accInk);font-weight:600}
+.ch span+span::before{content:"→";color:var(--acc);margin:0 6px 0 -4px;font-weight:700;display:none}
+.ch i{font-style:normal;color:var(--acc);font-weight:700}
+.note{margin:22px 0 0;font-size:14px;color:var(--mut)}
+#sv .cav{fill:var(--cav)}#sv .mes{fill:var(--mes)}#sv .mc{fill:var(--mesC)}#sv .pc{fill:var(--papC)}
+#sv .ef{fill:var(--eoF)}#sv .ec{fill:var(--eoC);stroke:var(--eoC);stroke-width:1}
+#sv .bf{fill:var(--bone)}#sv .bc{fill:var(--boneC)}
+#sv .epi{fill:var(--epi)}#sv .bas{stroke:var(--epiD);stroke-width:2;fill:none}
+#sv .pap{fill:var(--pap)}
+#sv .fol{fill:var(--fol);fill-opacity:.14;stroke:var(--fol);stroke-width:2.5;stroke-dasharray:7 6}
+#sv .lam{stroke:var(--epi);fill:none}
+#sv .lk{stroke:var(--epi);stroke-width:9;stroke-linecap:round;fill:none}
+#sv .sb{fill:var(--epi);stroke:var(--epiD);stroke-width:2}
+#sv .eol{fill:none;stroke:var(--epiD)}
+#sv .si{fill:none;stroke:var(--si);stroke-width:22}
+#sv .iee{fill:none;stroke:var(--epiD);stroke-width:9}
+#sv .amel{fill:none;stroke:var(--epiD);stroke-dasharray:1.6 2.6}
+#sv .odo{fill:none;stroke:var(--odo);stroke-dasharray:1.6 2.6}
+#sv .den{fill:none;stroke:var(--den)}
+#sv .ena{fill:none;stroke:var(--ena)}#sv .enaE{fill:none;stroke:var(--enaE)}
+#sv .kn{fill:var(--epiD)}
+#sv .hers{fill:none;stroke:var(--epiD);stroke-width:5;stroke-linecap:round}
+#sv .cem{fill:none;stroke:var(--cem);stroke-width:4;stroke-linecap:round}
+#sv text{font:600 18px 'Source Sans 3',system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+#sv .ld{stroke:var(--ink);stroke-width:1.3;opacity:.7}
+#sv .dot{fill:var(--acc);stroke:var(--halo);stroke-width:1.5}
+</style>
+</head>
+<body>
+<header class="band hd"><div class="wrap">
+<h1>Développement embryonnaire des dents</h1>
+<p>De la 6e semaine in utero à l’éruption, une dent temporaire se construit en sept étapes à partir de deux tissus seulement. Lancez l’animation ou avancez étape par étape.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<section class="fig">
+<div class="stage" id="stage">
+<svg id="sv" viewBox="0 0 760 640" role="img" aria-label="Schéma animé d’un germe dentaire en coupe, qui évolue au fil des étapes de l’odontogenèse">
+<defs>
+<pattern id="pCell" width="28" height="24" patternUnits="userSpaceOnUse"><g class="mc"><ellipse cx="5" cy="6" rx="2.6" ry="1.8"/><ellipse cx="19" cy="13" rx="2.4" ry="1.7" transform="rotate(30 19 13)"/><ellipse cx="9" cy="20" rx="2.2" ry="1.6" transform="rotate(-20 9 20)"/></g></pattern>
+<pattern id="pPap" width="12" height="11" patternUnits="userSpaceOnUse"><g class="pc"><circle cx="3" cy="3" r="1.9"/><circle cx="9" cy="8" r="1.9"/></g></pattern>
+<pattern id="pStel" width="20" height="18" patternUnits="userSpaceOnUse"><rect class="ef" width="20" height="18"/><g class="ec"><circle cx="6" cy="6" r="1.8"/><path d="M6 6L1 3M6 6L11 2M6 6L2 11M6 6L12 9"/><circle cx="15" cy="13" r="1.8"/><path d="M15 13L10 16M15 13L20 17M15 13L19 8M15 13L12 8"/></g></pattern>
+<pattern id="pBone" width="46" height="40" patternUnits="userSpaceOnUse"><rect class="bf" width="46" height="40"/><g class="mes"><ellipse cx="12" cy="10" rx="8" ry="5"/><ellipse cx="34" cy="28" rx="9" ry="6"/></g><g class="bc"><circle cx="30" cy="8" r="1.6"/><circle cx="10" cy="30" r="1.6"/><circle cx="22" cy="20" r="1.6"/></g></pattern>
+<clipPath id="cEO"><path id="kEO"/></clipPath>
+<clipPath id="cPap"><path id="kPap"/></clipPath>
+</defs>
+<rect class="cav" width="760" height="70"/>
+<rect class="mes" y="70" width="760" height="570"/>
+<rect fill="url(#pCell)" y="70" width="760" height="570"/>
+<ellipse id="fol" class="fol"/>
+<path id="bone" fill="url(#pBone)" fill-rule="evenodd"/>
+<ellipse id="crypt" class="mes"/>
+<path id="link" class="lk"/>
+<circle id="succ" class="sb"/>
+<rect class="epi" y="70" width="760" height="30"/>
+<path class="bas" d="M0 100H760"/>
+<path id="lam" class="lam"/>
+<path id="pap" class="pap"/>
+<path id="papD" fill="url(#pPap)"/>
+<g clip-path="url(#cPap)"><path id="odo" class="odo"/><path id="den" class="den" pathLength="1"/></g>
+<path id="eo" class="epi"/>
+<path id="eoS" fill="url(#pStel)"/>
+<g clip-path="url(#cEO)"><path id="si" class="si"/><path id="iee" class="iee"/><path id="amel" class="amel"/><path id="enaE" class="enaE" pathLength="1"/><path id="ena" class="ena" pathLength="1"/></g>
+<path id="eoL" class="eol"/>
+<g id="knot"><circle class="kn" cx="-7" cy="0" r="3.4"/><circle class="kn" cx="0" cy="-3" r="3.4"/><circle class="kn" cx="7" cy="0" r="3.4"/><circle class="kn" cx="0" cy="4" r="3.4"/></g>
+<path id="hL" class="hers"/><path id="hR" class="hers"/>
+<path id="cL" class="cem"/><path id="cR" class="cem"/>
+<g id="labels"></g>
+</svg>
+</div>
+<div class="ctl">
+<button id="prev" type="button" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z"/></svg></button>
+<button id="play" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span id="playT">Lecture</span></button>
+<button id="next" type="button" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7 1.6 1.6 8.6-8.6-8.6-8.6z"/></svg></button>
+<input id="scrub" type="range" min="0" max="6" step="0.01" value="0" aria-label="Position dans le développement">
+</div>
+<ol class="steps" id="steps">
+<li><button type="button"><b>Initiation</b>6e–7e sem.</button></li>
+<li><button type="button"><b>Bourgeon</b>8e sem.</button></li>
+<li><button type="button"><b>Cupule</b>9e–10e sem.</button></li>
+<li><button type="button"><b>Cloche</b>11e–12e sem.</button></li>
+<li><button type="button"><b>Apposition</b>dès 14e sem.</button></li>
+<li><button type="button"><b>Racine</b>après la naissance</button></li>
+<li><button type="button"><b>Éruption</b>vers 6 mois</button></li>
+</ol>
+</section>
+
+<section class="txt" aria-live="polite">
+<article>
+<p class="age">Étape 1 sur 7 · 6e–7e semaine</p>
+<h2>La lame dentaire se forme</h2>
+<p>Vers la 6e semaine, l’épithélium qui tapisse la cavité buccale primitive (le stomodéum, d’origine ectodermique) s’épaissit le long des futures arcades. Cette bande en fer à cheval s’enfonce dans le tissu sous-jacent : c’est la lame dentaire.</p>
+<p>Juste en dessous, l’ectomésenchyme, un mésenchyme issu des crêtes neurales, commence à se condenser. Tout le développement de la dent repose sur un dialogue entre ces deux tissus : au départ, l’épithélium porte le potentiel de former une dent, puis ce potentiel passe au mésenchyme.</p>
+<p class="key"><b>À retenir :</b> des signaux échangés entre les deux tissus (BMP, FGF, Shh, Wnt) fixent l’emplacement et le type de chaque dent.</p>
+</article>
+<article hidden>
+<p class="age">Étape 2 sur 7 · 8e semaine</p>
+<h2>Chaque dent commence par un bourgeon</h2>
+<p>En dix points de chaque arcade, la lame dentaire prolifère et forme un bourgeon arrondi qui pénètre dans l’ectomésenchyme. Ces 20 bourgeons sont les ébauches des dents temporaires.</p>
+<p>Les cellules du bourgeon sont serrées et encore peu différenciées : aucune forme de dent n’est visible. Autour de lui, l’ectomésenchyme se condense ; cette condensation deviendra la papille dentaire.</p>
+<p class="key"><b>À retenir :</b> le bourgeon reste relié à l’épithélium buccal par la lame dentaire.</p>
+</article>
+<article hidden>
+<p class="age">Étape 3 sur 7 · 9e–10e semaine</p>
+<h2>Le bourgeon se creuse en cupule</h2>
+<p>Le bourgeon croît de façon inégale : sa face profonde se creuse et il coiffe le mésenchyme condensé comme un capuchon. On parle désormais de germe dentaire, formé de trois parties :</p>
+<ul>
+<li>l’organe de l’émail, épithélial, qui formera l’émail ;</li>
+<li>la papille dentaire, dans la concavité, qui formera la dentine et la pulpe ;</li>
+<li>le follicule (ou sac) dentaire, qui entoure le tout et formera les tissus de soutien.</li>
+</ul>
+<p>Au centre de l’organe de l’émail apparaît le nœud de l’émail, un amas de cellules qui ne se divisent plus. Ce centre de signalisation transitoire oriente la forme de la couronne ; sur les molaires, des nœuds secondaires marquent l’emplacement de chaque cuspide.</p>
+<p class="key"><b>À retenir :</b> germe dentaire = organe de l’émail + papille dentaire + follicule dentaire.</p>
+</article>
+<article hidden>
+<p class="age">Étape 4 sur 7 · 11e–12e semaine</p>
+<h2>La cloche dessine la forme de la couronne</h2>
+<p>L’organe de l’émail s’approfondit en cloche et ses cellules se spécialisent (histodifférenciation). On y distingue quatre couches : l’épithélium adamantin externe, le réticulum étoilé (cellules étoilées dans une matrice riche en eau), le stratum intermedium et l’épithélium adamantin interne.</p>
+<p>La limite entre l’épithélium adamantin interne et la papille prend la forme exacte de la future couronne (morphodifférenciation) : elle deviendra la jonction émail-dentine. Au bord libre de la cloche, épithéliums externe et interne se rejoignent en une boucle, l’anse cervicale.</p>
+<p>La lame dentaire se fragmente. Avant de disparaître, elle émet côté lingual la lame de remplacement, d’où naît le germe de la dent permanente qui succédera à cette dent temporaire.</p>
+<p class="key"><b>À retenir :</b> les molaires permanentes, qui ne remplacent aucune dent, naissent d’un prolongement de la lame vers l’arrière.</p>
+</article>
+<article hidden>
+<p class="age">Étape 5 sur 7 · dès la 14e–16e semaine</p>
+<h2>Dentine et émail se déposent face à face</h2>
+<p>Les cellules de l’épithélium adamantin interne s’allongent et induisent les cellules de la périphérie de la papille à devenir des odontoblastes. Ceux-ci déposent la prédentine, qui se minéralise en dentine, en reculant vers le centre de la papille.</p>
+<p>Cette première dentine déclenche à son tour la différenciation des améloblastes, qui sécrètent la matrice de l’émail en reculant vers l’extérieur. Grâce à cette induction réciproque, la dentine précède toujours l’émail. Les deux tissus partent de la jonction émail-dentine au sommet de la cuspide, puis s’étendent vers le collet.</p>
+<p>La papille, désormais entourée de dentine, devient la pulpe dentaire.</p>
+<p class="key"><b>À retenir :</b> les améloblastes disparaissent après l’éruption ; l’émail, minéralisé à environ 96 %, ne peut donc pas se réparer.</p>
+</article>
+<article hidden>
+<p class="age">Étape 6 sur 7 · après la naissance</p>
+<h2>La gaine de Hertwig façonne la racine</h2>
+<p>Une fois la couronne achevée, l’anse cervicale s’allonge en profondeur. Réduite à ses deux couches épithéliales, sans réticulum étoilé, elle forme la gaine épithéliale de Hertwig. Elle induit de nouveaux odontoblastes, qui déposent la dentine de la racine ; son extrémité recourbée, le diaphragme épithélial, fixe le nombre et la forme des racines.</p>
+<p>La gaine se fragmente ensuite ; ses restes, les débris épithéliaux de Malassez, persistent dans le ligament. Les cellules du follicule touchent alors la dentine et deviennent cémentoblastes (cément), fibroblastes (ligament alvéolo-dentaire) et ostéoblastes (os alvéolaire).</p>
+<p>L’émail achevé reste couvert par ce qui subsiste de l’organe de l’émail : l’épithélium adamantin réduit.</p>
+<p class="key"><b>À retenir :</b> pour une incisive temporaire, la couronne est terminée environ deux mois après la naissance.</p>
+</article>
+<article hidden>
+<p class="age">Étape 7 sur 7 · vers 6 mois</p>
+<h2>La dent perce la gencive</h2>
+<p>La dent se déplace vers la cavité buccale pendant que sa racine s’allonge. L’épithélium adamantin réduit fusionne avec l’épithélium buccal : la couronne émerge par ce canal épithélial, sans exposer le tissu conjonctif ni saigner.</p>
+<p>Autour du collet, l’épithélium adamantin réduit forme l’épithélium de jonction, qui attache la gencive à l’émail. La racine n’est complète qu’un an à un an et demi plus tard.</p>
+<p>Pendant ce temps, le germe de la dent permanente grandit dans sa propre crypte osseuse, côté lingual. Il suivra les mêmes étapes, et sa poussée provoquera plus tard la résorption de la racine temporaire.</p>
+<p class="key"><b>À retenir :</b> la première dent temporaire, l’incisive centrale inférieure, sort en général entre 6 et 10 mois.</p>
+</article>
+</section>
+</div></main>
+
+<section class="band low"><div class="wrap">
+<h2>Chaque partie du germe a son destin</h2>
+<p class="lead">Les trois composants apparus au stade de la cupule produisent chacun des tissus précis de la dent et de son support.</p>
+<div class="fates">
+<article style="--c:var(--epi)">
+<h3>Organe de l’émail</h3>
+<p class="o">Épithélium, d’origine ectodermique</p>
+<ul class="ch">
+<li><span>Épithélium adamantin interne</span><i>→</i><span>Améloblastes</span><i>→</i><span>Émail</span></li>
+<li><span>Anse cervicale</span><i>→</i><span>Gaine de Hertwig</span><i>→</i><span>Forme des racines</span></li>
+<li><span>Épithélium adamantin réduit</span><i>→</i><span>Épithélium de jonction</span></li>
+</ul>
+</article>
+<article style="--c:var(--pap)">
+<h3>Papille dentaire</h3>
+<p class="o">Ectomésenchyme, issu des crêtes neurales</p>
+<ul class="ch">
+<li><span>Cellules périphériques</span><i>→</i><span>Odontoblastes</span><i>→</i><span>Dentine</span></li>
+<li><span>Cellules centrales</span><i>→</i><span>Pulpe dentaire</span></li>
+</ul>
+</article>
+<article style="--c:var(--fol)">
+<h3>Follicule dentaire</h3>
+<p class="o">Ectomésenchyme, issu des crêtes neurales</p>
+<ul class="ch">
+<li><span>Cémentoblastes</span><i>→</i><span>Cément</span></li>
+<li><span>Fibroblastes</span><i>→</i><span>Ligament alvéolo-dentaire</span></li>
+<li><span>Ostéoblastes</span><i>→</i><span>Os alvéolaire</span></li>
+</ul>
+</article>
+</div>
+<p class="note">Schéma simplifié d’une incisive temporaire en coupe, proportions non respectées. Les âges sont indicatifs chez l’humain : ils varient selon la dent et d’un enfant à l’autre.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg',CX=380,E1=100,PI=Math.PI,HOLD=7500;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const B={base:106,W:70,Ho:8,w:70,Hi:-16,n:2,P:40,pap:.35,lam:0,lamW:24,frag:0,fol:0,knot:0,sr:0,ol:0,layers:0,pal:0,dg:0,d:0,eg:0,e:0,R:0,k:1,hers:0,hfrag:0,cem:0,bone:0,succ:0,link:0,sx:190,sy:200,sr2:4,eo:1};
+const OV=[{},
+{base:200,W:56,Ho:56,w:56,Hi:-52,P:100,pap:.8,lam:1,lamW:26,ol:1},
+{base:290,W:112,Ho:130,w:74,Hi:62,n:2.4,P:74,pap:1,lamW:22,fol:.9,knot:1,sr:.55,layers:.5},
+{base:410,W:150,Ho:270,w:126,Hi:205,n:3.2,P:60,lamW:18,frag:.35,fol:1,knot:0,sr:1,layers:1,pal:.35,succ:1,link:1,sx:190,sy:190,sr2:18},
+{Ho:262,W:146,frag:.8,lam:.55,pal:1,dg:1,d:15,eg:.8,e:13,sx:175,sy:225,sr2:24,link:.4},
+{base:330,Ho:228,W:146,sr:.5,layers:.6,pal:.5,lam:0,link:0,eg:1,e:16,d:18,R:130,k:.62,P:34,hers:1,cem:.35,bone:1,fol:.3,sx:150,sy:400,sr2:28},
+{base:240,Ho:225,W:144,sr:.2,layers:.3,pal:.2,eo:.35,ol:.4,R:230,k:.55,P:26,hers:.35,hfrag:1,cem:1,fol:0,sx:140,sy:450,sr2:36}];
+const S=[];OV.forEach((o,i)=>S.push({...(i?S[i-1]:B),...o}));
+
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+function at(p){const i=Math.min(Math.floor(p),5),f=ease(Math.max(0,Math.min(1,p-i))),a=S[i],b=S[i+1],s={};for(const k in a)s[k]=a[k]+(b[k]-a[k])*f;s.i=i;s.f=f;return s}
+
+const sp=(v,x)=>Math.sign(v)*Math.abs(v)**x;
+const out=(s,t)=>[CX+s.W*sp(Math.cos(t),2/s.n),s.base-s.Ho*Math.abs(Math.sin(t))**(2/s.n)];
+const inn=(s,t)=>[CX+s.w*sp(Math.cos(t),2/s.n),s.base-s.Hi*Math.abs(Math.sin(t))**(2/s.n)];
+const N=64,T=g=>Array.from({length:N+1},(_,j)=>g(j/N));
+const pts=(fn,s,t0,t1)=>T(u=>fn(s,t0+(t1-t0)*u));
+const P2=a=>a.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L');
+const sideX=(s,sg,y)=>CX+sg*(s.w-(s.w-s.w*s.k)*(s.R>0?(y-s.base)/s.R:0));
+const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const off=(s,t,dd)=>{const a=inn(s,t),b=out(s,t),dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return[a[0]+dx/m*dd,a[1]+dy/m*dd]};
+const fo=s=>{const top=s.base-s.Ho-18,bot=s.base+s.R+s.P+18;return{cy:(top+bot)/2,ry:(bot-top)/2,rx:s.W+22}};
+const pulpA=s=>[CX+24,s.base+s.P*.25-Math.max(s.Hi,0)*.32+s.R*.3];
+const folA=s=>{const f=fo(s);return[CX-f.rx*.94,f.cy+f.ry*.34]};
+const grow=g=>`0 ${(.5-g/2).toFixed(4)} ${g.toFixed(4)} 2`;
+const set=(id,o)=>{const el=$(id);for(const k in o)el.setAttribute(k,o[k])};
+
+const c7=v=>[v,v,v,v,v,v,v];
+const L=[
+{t:'Cavité buccale',s:'r',y:[36,36,36,36,36,36,30],v:c7(1)},
+{t:'Épithélium buccal',s:'l',y:c7(46),v:[1,1,1,1,1,1,0],a:()=>[175,86]},
+{t:'Gencive',s:'l',y:c7(46),v:[0,0,0,0,0,0,1],a:()=>[175,86]},
+{t:'Ectomésenchyme',s:'l',y:c7(612),v:[1,1,1,1,0,0,0]},
+{t:'Épaississement\népithélial',s:'r',y:c7(160),v:[1,0,0,0,0,0,0],a:()=>[CX+52,108]},
+{t:'Condensation de\nl’ectomésenchyme',s:'r',y:[236,300,300,300,300,300,300],v:[1,1,0,0,0,0,0],a:s=>[CX+24,s.base+(s.P-s.Hi)/2]},
+{t:'Lame dentaire',s:'l',y:[135,135,135,118,118,118,118],v:[0,1,1,1,0,0,0],a:s=>[CX-s.lamW/2,(E1+s.base-s.Ho)/2]},
+{t:'Bourgeon dentaire',s:'r',y:c7(170),v:[0,1,0,0,0,0,0],a:s=>[CX+s.W*.72,s.base-s.Ho*.55]},
+{t:'Organe de l’émail',s:'r',y:c7(180),v:[0,0,1,0,0,0,0],a:s=>mid(out(s,.8),inn(s,.8))},
+{t:'Nœud de l’émail',s:'l',y:c7(245),v:[0,0,1,0,0,0,0],a:s=>[CX-7,s.base-s.Hi-9]},
+{t:'Papille dentaire',s:'r',y:[330,330,330,300,300,300,300],v:[0,0,1,1,0,0,0],a:pulpA},
+{t:'Pulpe dentaire',s:'r',y:[310,310,310,310,310,290,250],v:[0,0,0,0,1,1,1],a:pulpA},
+{t:'Follicule dentaire',s:'l',y:[330,330,330,395,400,400,400],v:[0,0,1,1,1,0,0],a:folA},
+{t:'Épithélium adamantin\nexterne',s:'r',y:c7(180),v:[0,0,0,1,0,0,0],a:s=>out(s,.7)},
+{t:'Réticulum étoilé',s:'r',y:c7(122),v:[0,0,0,1,0,0,0],a:s=>mid(out(s,1.25),inn(s,1.25))},
+{t:'Épithélium adamantin\ninterne',s:'l',y:c7(300),v:[0,0,0,1,0,0,0],a:s=>inn(s,PI-.75)},
+{t:'Anse cervicale',s:'r',y:c7(440),v:[0,0,0,1,1,0,0],a:s=>[CX+(s.W+s.w)/2,s.base]},
+{t:'Germe de la dent\npermanente',s:'l',y:[234,234,234,234,275,455,515],v:[0,0,0,1,1,1,1],a:s=>[s.sx,s.sy+s.sr2]},
+{t:'Dentine',s:'l',y:[170,170,170,170,170,150,150],v:[0,0,0,0,1,1,1],a:s=>off(s,PI-.9,-s.d/2)},
+{t:'Odontoblastes',s:'l',y:c7(345),v:[0,0,0,0,1,0,0],a:s=>off(s,PI-.45,-(s.d+4))},
+{t:'Émail',s:'r',y:[150,150,150,150,150,125,62],v:[0,0,0,0,1,1,1],a:s=>off(s,1.1,s.e/2)},
+{t:'Améloblastes',s:'r',y:c7(230),v:[0,0,0,0,1,0,0],a:s=>off(s,.55,s.e+5)},
+{t:'Gaine épithéliale\nde Hertwig',s:'r',y:c7(500),v:[0,0,0,0,0,1,0],a:s=>[CX+s.w*s.k+4,s.base+s.R+8]},
+{t:'Cément',s:'r',y:c7(400),v:[0,0,0,0,0,0,1],a:s=>{const y=s.base+s.R*.6;return[sideX(s,1,y)+3,y]}},
+{t:'Ligament\nalvéolo-dentaire',s:'l',y:c7(330),v:[0,0,0,0,0,0,1],a:s=>{const y=s.base+s.R*.5;return[sideX(s,-1,y)-7,y]}},
+{t:'Os alvéolaire',s:'l',y:c7(612),v:[0,0,0,0,0,1,1]}];
+
+const lg=$('labels');
+const LB=L.map(o=>{
+ const g=document.createElementNS(NS,'g'),ln=document.createElementNS(NS,'line'),dot=document.createElementNS(NS,'circle'),tx=document.createElementNS(NS,'text');
+ ln.setAttribute('class','ld');dot.setAttribute('class','dot');dot.setAttribute('r','4');
+ const parts=o.t.split('\n');
+ parts.forEach((t,j)=>{const ts=document.createElementNS(NS,'tspan');ts.textContent=t;ts.setAttribute('x',o.s==='l'?14:746);ts.setAttribute('y',j*21);tx.appendChild(ts)});
+ tx.setAttribute('text-anchor',o.s==='l'?'start':'end');
+ if(o.a){g.appendChild(ln);g.appendChild(dot)}
+ g.appendChild(tx);lg.appendChild(g);
+ return{...o,g,ln,dot,tx,nl:parts.length,wd:0};
+});
+const measure=()=>LB.forEach(l=>{try{l.wd=Math.max(...[...l.tx.children].map(c=>c.getComputedTextLength()))}catch(e){l.wd=l.t.length*9}});
+
+function render(p){
+ const s=at(p),i=s.i,f=s.f,yb=s.base+s.R,wk=s.w*s.k;
+ const eoD='M'+P2([...pts(out,s,PI,0),...pts(inn,s,0,PI)])+'Z';
+ set('eo',{d:eoD,opacity:(1-s.sr)*s.eo});
+ set('eoS',{d:eoD,opacity:s.sr*s.eo});
+ set('kEO',{d:eoD});
+ set('eoL',{d:eoD,opacity:s.ol*Math.max(s.eo,.5),'stroke-width':2+2*s.layers});
+ const inD='M'+P2(pts(inn,s,PI,0));
+ set('si',{d:inD,opacity:s.layers*.9*(1-s.pal*.5)});
+ set('iee',{d:inD,opacity:s.layers*(1-s.pal*.6)});
+ set('amel',{d:inD,opacity:s.pal,'stroke-width':2*(s.e+9)});
+ set('ena',{d:inD,'stroke-width':2*s.e,'stroke-dasharray':grow(s.eg),opacity:s.e>.4?1:0});
+ set('enaE',{d:inD,'stroke-width':2*s.e+3,'stroke-dasharray':grow(s.eg),opacity:s.e>.4?1:0});
+ const papD='M'+P2([...pts(inn,s,0,PI),[CX-wk,yb],...T(u=>{const a=PI-PI*u;return[CX+wk*Math.cos(a),yb+s.P*Math.sin(a)]})])+'Z';
+ set('pap',{d:papD,opacity:s.pap});set('papD',{d:papD,opacity:s.pap});set('kPap',{d:papD});
+ const denD='M'+P2([[CX-wk,yb],...pts(inn,s,PI,0),[CX+wk,yb]]);
+ set('odo',{d:denD,opacity:s.pal,'stroke-width':2*(s.d+7)});
+ set('den',{d:denD,'stroke-width':2*s.d,'stroke-dasharray':grow(s.dg),opacity:s.d>.4?1:0});
+ const F=fo(s);set('fol',{cx:CX,cy:F.cy,rx:F.rx,ry:F.ry,opacity:s.fol});
+ const bt=s.base+18,pd=12;
+ if(s.bone>.01&&s.R>20){
+  const sock=[[sideX(s,-1,bt)-pd,bt],[CX-wk-pd,yb],...T(u=>{const a=PI-PI*u;return[CX+(wk+pd)*Math.cos(a),yb+(s.P+pd)*Math.sin(a)]}),[sideX(s,1,bt)+pd,bt]];
+  set('bone',{d:`M0,${bt.toFixed(1)}H760V640H0Z M`+P2(sock)+'Z',opacity:s.bone});
+ }else set('bone',{d:'',opacity:0});
+ set('crypt',{cx:s.sx,cy:s.sy,rx:s.sr2+14,ry:s.sr2+12,opacity:s.bone});
+ set('succ',{cx:s.sx,cy:s.sy,r:s.sr2,opacity:s.succ});
+ const ly=(E1+s.base-s.Ho)/2;
+ set('link',{d:`M${CX-s.lamW/2+3},${ly.toFixed(1)}L${s.sx.toFixed(1)},${s.sy.toFixed(1)}`,opacity:s.succ*s.link});
+ set('lam',{d:`M${CX},${E1-4}V${(s.base-s.Ho+4).toFixed(1)}`,'stroke-width':s.lamW,opacity:s.lam,'stroke-dasharray':s.frag>.01?`${(60*(1-s.frag)+7).toFixed(1)} ${(9*s.frag).toFixed(1)}`:'none'});
+ set('knot',{transform:`translate(${CX},${(s.base-s.Hi-9).toFixed(1)})`,opacity:s.knot});
+ const h=sg=>`M${(CX+sg*(s.W+s.w)/2).toFixed(1)},${s.base.toFixed(1)}L${(CX+sg*(wk+4)).toFixed(1)},${(yb+2).toFixed(1)}Q${(CX+sg*(wk+4)).toFixed(1)},${(yb+16).toFixed(1)} ${(CX+sg*wk*.55).toFixed(1)},${(yb+16).toFixed(1)}`;
+ const hd=s.hfrag>.02?`${(14-8*s.hfrag).toFixed(1)} ${(9*s.hfrag).toFixed(1)}`:'none';
+ set('hL',{d:h(-1),opacity:s.hers,'stroke-dasharray':hd});set('hR',{d:h(1),opacity:s.hers,'stroke-dasharray':hd});
+ const cm=sg=>s.R>26?`M${(sideX(s,sg,s.base+16)+sg*3).toFixed(1)},${(s.base+16).toFixed(1)}L${(sideX(s,sg,yb-8)+sg*3).toFixed(1)},${(yb-8).toFixed(1)}`:'';
+ set('cL',{d:cm(-1),opacity:s.cem});set('cR',{d:cm(1),opacity:s.cem});
+ LB.forEach(l=>{
+  const op=l.v[i]+(l.v[i+1]-l.v[i])*f;
+  if(op<.01){l.g.setAttribute('visibility','hidden');return}
+  l.g.removeAttribute('visibility');l.g.setAttribute('opacity',op.toFixed(3));
+  const ty=l.y[i]+(l.y[i+1]-l.y[i])*f;
+  l.tx.setAttribute('transform',`translate(0,${ty.toFixed(1)})`);
+  if(l.a){
+   const q=l.a(s),x1=l.s==='l'?14+l.wd+7:746-l.wd-7,y1=ty+(l.nl-1)*10.5-6;
+   set2(l.ln,{x1:x1.toFixed(1),y1:y1.toFixed(1),x2:q[0].toFixed(1),y2:q[1].toFixed(1)});
+   set2(l.dot,{cx:q[0].toFixed(1),cy:q[1].toFixed(1)});
+  }
+ });
+ ui(p);
+}
+function set2(el,o){for(const k in o)el.setAttribute(k,o[k])}
+
+const arts=[...document.querySelectorAll('.txt article')],sb=[...document.querySelectorAll('#steps button')],scrub=$('scrub'),playB=$('play'),playT=$('playT');
+let cur=-1,p=0,anim=0,playing=false,holdT=0;
+function ui(p){
+ const c=Math.round(p);
+ if(c!==cur){cur=c;arts.forEach((a,j)=>{a.hidden=j!==c});sb.forEach((b,j)=>{if(j===c)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+ sb.forEach((b,j)=>b.style.setProperty('--f',Math.max(0,Math.min(1,p-j+1)).toFixed(3)));
+ if(document.activeElement!==scrub)scrub.value=p;
+}
+function go(to,cb){
+ cancelAnimationFrame(anim);
+ const from=p,dur=RM?0:Math.min(4200,1500*Math.abs(to-from)),t0=performance.now();
+ const tick=now=>{const u=dur?Math.min(1,(now-t0)/dur):1;p=from+(to-from)*u;render(p);if(u<1)anim=requestAnimationFrame(tick);else if(cb)cb()};
+ anim=requestAnimationFrame(tick);
+}
+function setPlay(){playB.classList.toggle('on',playing);playT.textContent=playing?'Pause':'Lecture'}
+function hold(){clearTimeout(holdT);if(!playing)return;const c=Math.round(p);if(c>=6){stop();return}holdT=setTimeout(()=>{if(playing)go(c+1,hold)},HOLD)}
+function play(now){playing=true;setPlay();let c=Math.round(p);if(c>=6){p=0;render(0);hold();return}if(now)go(c+1,hold);else hold()}
+function stop(){playing=false;clearTimeout(holdT);setPlay()}
+function jump(t){stop();go(Math.max(0,Math.min(6,t)))}
+
+playB.addEventListener('click',()=>{if(playing){stop();cancelAnimationFrame(anim);go(Math.round(p))}else play(true)});
+$('prev').addEventListener('click',()=>jump(Math.round(p)-1));
+$('next').addEventListener('click',()=>jump(Math.round(p)+1));
+sb.forEach((b,j)=>b.addEventListener('click',()=>jump(j)));
+scrub.addEventListener('input',()=>{stop();cancelAnimationFrame(anim);p=+scrub.value;render(p)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){jump(Math.round(p)+1);e.preventDefault()}else if(e.key==='ArrowLeft'){jump(Math.round(p)-1);e.preventDefault()}});
+
+measure();render(0);
+const st=$('stage');st.scrollLeft=(st.scrollWidth-st.clientWidth)/2;
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();render(p)});
+if(!RM)setTimeout(()=>{if(!playing&&p===0)play(false)},500);
+}
+</script>
+</body>
+</html>

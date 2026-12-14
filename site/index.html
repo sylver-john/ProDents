@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développement des dents</title>
+<meta name="claude:search" content="Application pédagogique animée en trois pages sur le développement des dents : l’odontogenèse d’une dent en sept étapes, puis la mise en place de la denture temporaire et de la denture permanente. Des schémas aux couleurs d’une coupe histologique et des hémi-arcades vues de côté s’animent au fil de l’âge, avec un texte explicatif par étape et un diagramme des âges d’éruption. On passe d’une page à l’autre par des onglets, et on lance la lecture ou avance pas à pas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#22192b,#f2eaf4);--mut:light-dark(#66596e,#b8aabe);
+--line:light-dark(#eadde9,#3b2e42);--soft:light-dark(#fbeff3,#201722);
+--hd:light-dark(#4b2b74,#2b1a42);--acc:light-dark(#007a74,#3ec3b8);--accInk:light-dark(#ffffff,#08201e);
+--halo:light-dark(#fbe7ed,#3a2533);--cav:light-dark(#fff8fa,#1d1520);
+--mes:light-dark(#f8dce4,#3a2533);--mesC:light-dark(#e3adbe,#5a3849);
+--pap:light-dark(#efb3c5,#5d3047);--papC:light-dark(#c57592,#8c4b6a);
+--epi:light-dark(#8f6dc1,#8d6fc2);--epiD:light-dark(#563a88,#d2bdf3);
+--eoF:light-dark(#ece2f7,#3e3159);--eoC:light-dark(#b49bdb,#7e69ab);--si:light-dark(#c7b1e8,#5b4888);
+--den:light-dark(#d24d77,#e0668e);--odo:light-dark(#8e2850,#f3a3bd);
+--ena:light-dark(#fffbf2,#f6f1e7);--enaE:light-dark(#9d8fae,#b9aacb);
+--bone:light-dark(#efd6b4,#56452f);--boneC:light-dark(#c19c6c,#8d7553);
+--cem:light-dark(#b07a3c,#dcaa6c);--fol:light-dark(#c06890,#d389aa);
+--ivP:light-dark(#f5f8ff,#e8edfb);--dnP:light-dark(#dde5f7,#bcc7e4);--stP:light-dark(#5d6d9c,#8f9fd0);
+--ivD:light-dark(#fffaf0,#f7efdc);--dnD:light-dark(#f1e2c2,#d6c296);--stD:light-dark(#8b6a33,#c9a465);
+--bar:light-dark(#cdb9ea,#5b4888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.tabs{background:var(--hd);padding-block:14px 0}
+.tabs .wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{color:#efe8f8;text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:1px solid #ffffff40}
+.tabs a:hover{background:#ffffff1a}
+.tabs a[aria-current]{background:#fff;color:#3b2160;border-color:#fff}
+.tabs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hd{background:var(--hd);color:#fff;padding-block:clamp(18px,2.5vw,32px) clamp(22px,3vw,40px)}
+h1{font-size:clamp(32px,4.4vw,50px)}
+.hd p{margin:10px 0 0;max-width:70ch;color:#e6dcf3}
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{overflow-x:auto;border-radius:14px;background:var(--mes)}
+.stage svg{display:block;width:100%;height:auto}
+.ager{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:12px}
+.ager p{margin:0}
+.agev{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(28px,3vw,36px);font-weight:600;line-height:1.1}
+.agel{color:var(--mut);margin-right:8px}
+.now{color:var(--acc);font-weight:600}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ctl button{height:44px;min-width:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.ctl .play{background:var(--acc);border-color:var(--acc);color:var(--accInk);min-width:124px}
+.play .ip,.play.on .ic{display:none}.play.on .ip{display:block}
+.scrub{flex:1;min-width:150px;height:44px;accent-color:var(--acc);margin:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.steps button{width:100%;min-height:58px;text-align:left;background:none;border:0;border-top:4px solid var(--line);position:relative;padding:8px 2px 4px;color:var(--mut);font:inherit;font-size:13px;line-height:1.25;cursor:pointer}
+.steps button::before{content:"";position:absolute;left:0;top:-4px;height:4px;width:calc(var(--f,0) * 100%);background:var(--acc)}
+.steps b{display:block;font-size:15px;color:var(--ink)}
+.steps button[aria-current] b{color:var(--acc)}
+@media(max-width:760px){.steps{display:flex;overflow-x:auto;padding-bottom:4px}.steps li{flex:none;width:116px}}
+.txt article{max-width:62ch}
+.age{margin:0 0 8px;color:var(--acc);font-weight:700;font-size:15px}
+.txt h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.txt p{margin:0 0 12px}
+.txt ul{margin:0 0 12px;padding-left:1.2em}
+.txt li{margin-bottom:4px}
+.key{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:16px!important}
+.key b{color:var(--acc)}
+.low{background:var(--soft)}
+.low h2{font-size:clamp(28px,3vw,38px)}
+.lead{margin:10px 0 22px;max-width:70ch;color:var(--mut)}
+.fates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.fates{grid-template-columns:minmax(0,1fr)}}
+.fates article{background:var(--bg);border-radius:14px;padding:20px}
+.fates h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.fates h3::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--c)}
+.o{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.ch{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ch li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:15px}
+.ch span{background:var(--soft);border-radius:8px;padding:4px 9px}
+.ch span:last-child{background:var(--acc);color:var(--accInk);font-weight:600}
+.ch i{font-style:normal;color:var(--acc);font-weight:700}
+.note{margin:22px 0 0;font-size:14px;color:var(--mut)}
+.gt{display:grid;gap:7px;background:var(--bg);border-radius:14px;padding:18px}
+.gr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+.gl{font-size:15px;line-height:1.2}.gl b{display:block;font-weight:600}.gl span{color:var(--mut);font-size:14px}
+.gk{position:relative;height:22px;background:var(--soft);border-radius:6px}
+.gk i{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:6px}
+.gr.on .gk i{background:var(--acc)}.gr.on .gl b{color:var(--acc)}
+.gk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);margin-left:-1px}
+.gx .gk{background:none;height:20px}.gx .gk span{position:absolute;font-size:13px;color:var(--mut);white-space:nowrap}
+@media(max-width:600px){.gr{grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px}.gt{padding:14px 12px}}
+.stage text{font:600 18px 'Source Sans 3',system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:5px;stroke-linejoin:round}
+.stage .ld{stroke:var(--ink);stroke-width:1.3;opacity:.7}
+.stage .dot{fill:var(--acc);stroke:var(--halo);stroke-width:1.5}
+.stage .cav{fill:var(--cav)}.stage .mes,.stage .gumf{fill:var(--mes)}.stage .mc{fill:var(--mesC)}.stage .pc{fill:var(--papC)}
+.stage .ef{fill:var(--eoF)}.stage .ec{fill:var(--eoC);stroke:var(--eoC);stroke-width:1}
+.stage .bf{fill:var(--bone)}.stage .bc{fill:var(--boneC)}
+#sv .epi{fill:var(--epi)}#sv .bas{stroke:var(--epiD);stroke-width:2;fill:none}
+#sv .pap{fill:var(--pap)}
+#sv .fol{fill:var(--fol);fill-opacity:.14;stroke:var(--fol);stroke-width:2.5;stroke-dasharray:7 6}
+#sv .lam{stroke:var(--epi);fill:none}
+#sv .lk{stroke:var(--epi);stroke-width:9;stroke-linecap:round;fill:none}
+#sv .sb{fill:var(--epi);stroke:var(--epiD);stroke-width:2}
+#sv .eol{fill:none;stroke:var(--epiD)}
+#sv .si{fill:none;stroke:var(--si);stroke-width:22}
+#sv .iee{fill:none;stroke:var(--epiD);stroke-width:9}
+#sv .amel{fill:none;stroke:var(--epiD);stroke-dasharray:1.6 2.6}
+#sv .odo{fill:none;stroke:var(--odo);stroke-dasharray:1.6 2.6}
+#sv .den{fill:none;stroke:var(--den)}
+#sv .ena{fill:none;stroke:var(--ena)}#sv .enaE{fill:none;stroke:var(--enaE)}
+#sv .kn{fill:var(--epiD)}
+#sv .hers{fill:none;stroke:var(--epiD);stroke-width:5;stroke-linecap:round}
+#sv .cem{fill:none;stroke:var(--cem);stroke-width:4;stroke-linecap:round}
+.stage .tp .dn{fill:var(--dnP);stroke:var(--stP);stroke-width:1.4}
+.stage .tp .en{fill:var(--ivP);stroke:var(--stP);stroke-width:1.4}
+.stage .td .dn{fill:var(--dnD);stroke:var(--stD);stroke-width:1.4}
+.stage .td .en{fill:var(--ivD);stroke:var(--stD);stroke-width:1.4}
+.stage .pu{fill:var(--pap);opacity:.65}
+.stage .germ{fill:var(--epi)}
+.stage .crypt{fill:var(--mes);stroke:var(--fol);stroke-width:1.5;stroke-dasharray:5 4}
+.stage .hl{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linejoin:round}
+.stage .midl{stroke:var(--mut);stroke-dasharray:6 6;stroke-width:1.5;opacity:.6}
+.stage .nm{font-size:16px}.stage .nm.on{fill:var(--acc)}
+.stage .an{font-size:16px;fill:var(--mut)}
+</style>
+</head>
+<body>
+<nav class="tabs band" aria-label="Pages"><div class="wrap">
+<a href="#odontogenese">Odontogenèse</a>
+<a href="#temporaire">Denture temporaire</a>
+<a href="#permanente">Denture permanente</a>
+</div></nav>
+
+<!-- ===================== Page 1 : odontogenèse ===================== -->
+<div class="view" id="v-odo">
+<header class="band hd"><div class="wrap">
+<h1>Développement embryonnaire d’une dent</h1>
+<p>De la 6e semaine in utero à l’éruption, une dent temporaire se construit en sept étapes à partir de deux tissus seulement. Lancez l’animation ou avancez étape par étape.</p>
+</div></header>
+<main class="band"><div class="wrap grid">
+<section class="fig">
+<div class="stage">
+<svg id="sv" viewBox="0 0 760 640" style="min-width:540px" role="img" aria-label="Schéma animé d’un germe dentaire en coupe, qui évolue au fil des étapes de l’odontogenèse">
+<defs>
+<pattern id="pCell" width="28" height="24" patternUnits="userSpaceOnUse"><g class="mc"><ellipse cx="5" cy="6" rx="2.6" ry="1.8"/><ellipse cx="19" cy="13" rx="2.4" ry="1.7" transform="rotate(30 19 13)"/><ellipse cx="9" cy="20" rx="2.2" ry="1.6" transform="rotate(-20 9 20)"/></g></pattern>
+<pattern id="pPap" width="12" height="11" patternUnits="userSpaceOnUse"><g class="pc"><circle cx="3" cy="3" r="1.9"/><circle cx="9" cy="8" r="1.9"/></g></pattern>
+<pattern id="pStel" width="20" height="18" patternUnits="userSpaceOnUse"><rect class="ef" width="20" height="18"/><g class="ec"><circle cx="6" cy="6" r="1.8"/><path d="M6 6L1 3M6 6L11 2M6 6L2 11M6 6L12 9"/><circle cx="15" cy="13" r="1.8"/><path d="M15 13L10 16M15 13L20 17M15 13L19 8M15 13L12 8"/></g></pattern>
+<pattern id="pBone" width="46" height="40" patternUnits="userSpaceOnUse"><rect class="bf" width="46" height="40"/><g class="mes"><ellipse cx="12" cy="10" rx="8" ry="5"/><ellipse cx="34" cy="28" rx="9" ry="6"/></g><g class="bc"><circle cx="30" cy="8" r="1.6"/><circle cx="10" cy="30" r="1.6"/><circle cx="22" cy="20" r="1.6"/></g></pattern>
+<clipPath id="cEO"><path id="kEO"/></clipPath>
+<clipPath id="cPap"><path id="kPap"/></clipPath>
+</defs>
+<rect class="cav" width="760" height="70"/>
+<rect class="mes" y="70" width="760" height="570"/>
+<rect fill="url(#pCell)" y="70" width="760" height="570"/>
+<ellipse id="fol" class="fol"/>
+<path id="bone" fill="url(#pBone)" fill-rule="evenodd"/>
+<ellipse id="crypt" class="mes"/>
+<path id="link" class="lk"/>
+<circle id="succ" class="sb"/>
+<rect class="epi" y="70" width="760" height="30"/>
+<path class="bas" d="M0 100H760"/>
+<path id="lam" class="lam"/>
+<path id="pap" class="pap"/>
+<path id="papD" fill="url(#pPap)"/>
+<g clip-path="url(#cPap)"><path id="odo" class="odo"/><path id="den" class="den" pathLength="1"/></g>
+<path id="eo" class="epi"/>
+<path id="eoS" fill="url(#pStel)"/>
+<g clip-path="url(#cEO)"><path id="si" class="si"/><path id="iee" class="iee"/><path id="amel" class="amel"/><path id="enaE" class="enaE" pathLength="1"/><path id="ena" class="ena" pathLength="1"/></g>
+<path id="eoL" class="eol"/>
+<g id="knot"><circle class="kn" cx="-7" cy="0" r="3.4"/><circle class="kn" cx="0" cy="-3" r="3.4"/><circle class="kn" cx="7" cy="0" r="3.4"/><circle class="kn" cx="0" cy="4" r="3.4"/></g>
+<path id="hL" class="hers"/><path id="hR" class="hers"/>
+<path id="cL" class="cem"/><path id="cR" class="cem"/>
+<g id="labels"></g>
+</svg>
+</div>
+<div class="ctl">
+<button class="prev" type="button" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z"/></svg></button>
+<button class="play" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span class="pt">Lecture</span></button>
+<button class="next" type="button" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7 1.6 1.6 8.6-8.6-8.6-8.6z"/></svg></button>
+<input class="scrub" id="scrub-odo" type="range" min="0" max="6" step="0.01" value="0" aria-label="Position dans le développement">
+</div>
+<ol class="steps">
+<li><button type="button"><b>Initiation</b>6e–7e sem.</button></li>
+<li><button type="button"><b>Bourgeon</b>8e sem.</button></li>
+<li><button type="button"><b>Cupule</b>9e–10e sem.</button></li>
+<li><button type="button"><b>Cloche</b>11e–12e sem.</button></li>
+<li><button type="button"><b>Apposition</b>dès 14e sem.</button></li>
+<li><button type="button"><b>Racine</b>après la naissance</button></li>
+<li><button type="button"><b>Éruption</b>vers 6 mois</button></li>
+</ol>
+</section>
+
+<section class="txt" aria-live="polite">
+<article>
+<p class="age">Étape 1 sur 7 · 6e–7e semaine</p>
+<h2>La lame dentaire se forme</h2>
+<p>Vers la 6e semaine, l’épithélium qui tapisse la cavité buccale primitive (le stomodéum, d’origine ectodermique) s’épaissit le long des futures arcades. Cette bande en fer à cheval s’enfonce dans le tissu sous-jacent : c’est la lame dentaire.</p>
+<p>Juste en dessous, l’ectomésenchyme, un mésenchyme issu des crêtes neurales, commence à se condenser. Tout le développement de la dent repose sur un dialogue entre ces deux tissus : au départ, l’épithélium porte le potentiel de former une dent, puis ce potentiel passe au mésenchyme.</p>
+<p class="key"><b>À retenir :</b> des signaux échangés entre les deux tissus (BMP, FGF, Shh, Wnt) fixent l’emplacement et le type de chaque dent.</p>
+</article>
+<article hidden>
+<p class="age">Étape 2 sur 7 · 8e semaine</p>
+<h2>Chaque dent commence par un bourgeon</h2>
+<p>En dix points de chaque arcade, la lame dentaire prolifère et forme un bourgeon arrondi qui pénètre dans l’ectomésenchyme. Ces 20 bourgeons sont les ébauches des dents temporaires.</p>
+<p>Les cellules du bourgeon sont serrées et encore peu différenciées : aucune forme de dent n’est visible. Autour de lui, l’ectomésenchyme se condense ; cette condensation deviendra la papille dentaire.</p>
+<p class="key"><b>À retenir :</b> le bourgeon reste relié à l’épithélium buccal par la lame dentaire.</p>
+</article>
+<article hidden>
+<p class="age">Étape 3 sur 7 · 9e–10e semaine</p>
+<h2>Le bourgeon se creuse en cupule</h2>
+<p>Le bourgeon croît de façon inégale : sa face profonde se creuse et il coiffe le mésenchyme condensé comme un capuchon. On parle désormais de germe dentaire, formé de trois parties :</p>
+<ul>
+<li>l’organe de l’émail, épithélial, qui formera l’émail ;</li>
+<li>la papille dentaire, dans la concavité, qui formera la dentine et la pulpe ;</li>
+<li>le follicule (ou sac) dentaire, qui entoure le tout et formera les tissus de soutien.</li>
+</ul>
+<p>Au centre de l’organe de l’émail apparaît le nœud de l’émail, un amas de cellules qui ne se divisent plus. Ce centre de signalisation transitoire oriente la forme de la couronne ; sur les molaires, des nœuds secondaires marquent l’emplacement de chaque cuspide.</p>
+<p class="key"><b>À retenir :</b> germe dentaire = organe de l’émail + papille dentaire + follicule dentaire.</p>
+</article>
+<article hidden>
+<p class="age">Étape 4 sur 7 · 11e–12e semaine</p>
+<h2>La cloche dessine la forme de la couronne</h2>
+<p>L’organe de l’émail s’approfondit en cloche et ses cellules se spécialisent (histodifférenciation). On y distingue quatre couches : l’épithélium adamantin externe, le réticulum étoilé (cellules étoilées dans une matrice riche en eau), le stratum intermedium et l’épithélium adamantin interne.</p>
+<p>La limite entre l’épithélium adamantin interne et la papille prend la forme exacte de la future couronne (morphodifférenciation) : elle deviendra la jonction émail-dentine. Au bord libre de la cloche, épithéliums externe et interne se rejoignent en une boucle, l’anse cervicale.</p>
+<p>La lame dentaire se fragmente. Avant de disparaître, elle émet côté lingual la lame de remplacement, d’où naît le germe de la dent permanente qui succédera à cette dent temporaire.</p>
+<p class="key"><b>À retenir :</b> les molaires permanentes, qui ne remplacent aucune dent, naissent d’un prolongement de la lame vers l’arrière.</p>
+</article>
+<article hidden>
+<p class="age">Étape 5 sur 7 · dès la 14e–16e semaine</p>
+<h2>Dentine et émail se déposent face à face</h2>
+<p>Les cellules de l’épithélium adamantin interne s’allongent et induisent les cellules de la périphérie de la papille à devenir des odontoblastes. Ceux-ci déposent la prédentine, qui se minéralise en dentine, en reculant vers le centre de la papille.</p>
+<p>Cette première dentine déclenche à son tour la différenciation des améloblastes, qui sécrètent la matrice de l’émail en reculant vers l’extérieur. Grâce à cette induction réciproque, la dentine précède toujours l’émail. Les deux tissus partent de la jonction émail-dentine au sommet de la cuspide, puis s’étendent vers le collet.</p>
+<p>La papille, désormais entourée de dentine, devient la pulpe dentaire.</p>
+<p class="key"><b>À retenir :</b> les améloblastes disparaissent après l’éruption ; l’émail, minéralisé à environ 96 %, ne peut donc pas se réparer.</p>
+</article>
+<article hidden>
+<p class="age">Étape 6 sur 7 · après la naissance</p>
+<h2>La gaine de Hertwig façonne la racine</h2>
+<p>Une fois la couronne achevée, l’anse cervicale s’allonge en profondeur. Réduite à ses deux couches épithéliales, sans réticulum étoilé, elle forme la gaine épithéliale de Hertwig. Elle induit de nouveaux odontoblastes, qui déposent la dentine de la racine ; son extrémité recourbée, le diaphragme épithélial, fixe le nombre et la forme des racines.</p>
+<p>La gaine se fragmente ensuite ; ses restes, les débris épithéliaux de Malassez, persistent dans le ligament. Les cellules du follicule touchent alors la dentine et deviennent cémentoblastes (cément), fibroblastes (ligament alvéolo-dentaire) et ostéoblastes (os alvéolaire).</p>
+<p>L’émail achevé reste couvert par ce qui subsiste de l’organe de l’émail : l’épithélium adamantin réduit.</p>
+<p class="key"><b>À retenir :</b> pour une incisive temporaire, la couronne est terminée environ deux mois après la naissance.</p>
+</article>
+<article hidden>
+<p class="age">Étape 7 sur 7 · vers 6 mois</p>
+<h2>La dent perce la gencive</h2>
+<p>La dent se déplace vers la cavité buccale pendant que sa racine s’allonge. L’épithélium adamantin réduit fusionne avec l’épithélium buccal : la couronne émerge par ce canal épithélial, sans exposer le tissu conjonctif ni saigner.</p>
+<p>Autour du collet, l’épithélium adamantin réduit forme l’épithélium de jonction, qui attache la gencive à l’émail. La racine n’est complète qu’un an à un an et demi plus tard.</p>
+<p>Pendant ce temps, le germe de la dent permanente grandit dans sa propre crypte osseuse, côté lingual. Il suivra les mêmes étapes, et sa poussée provoquera plus tard la résorption de la racine temporaire.</p>
+<p class="key"><b>À retenir :</b> la première dent temporaire, l’incisive centrale inférieure, sort en général entre 6 et 10 mois.</p>
+</article>
+</section>
+</div></main>
+
+<section class="band low"><div class="wrap">
+<h2>Chaque partie du germe a son destin</h2>
+<p class="lead">Les trois composants apparus au stade de la cupule produisent chacun des tissus précis de la dent et de son support.</p>
+<div class="fates">
+<article style="--c:var(--epi)">
+<h3>Organe de l’émail</h3>
+<p class="o">Épithélium, d’origine ectodermique</p>
+<ul class="ch">
+<li><span>Épithélium adamantin interne</span><i>→</i><span>Améloblastes</span><i>→</i><span>Émail</span></li>
+<li><span>Anse cervicale</span><i>→</i><span>Gaine de Hertwig</span><i>→</i><span>Forme des racines</span></li>
+<li><span>Épithélium adamantin réduit</span><i>→</i><span>Épithélium de jonction</span></li>
+</ul>
+</article>
+<article style="--c:var(--pap)">
+<h3>Papille dentaire</h3>
+<p class="o">Ectomésenchyme, issu des crêtes neurales</p>
+<ul class="ch">
+<li><span>Cellules périphériques</span><i>→</i><span>Odontoblastes</span><i>→</i><span>Dentine</span></li>
+<li><span>Cellules centrales</span><i>→</i><span>Pulpe dentaire</span></li>
+</ul>
+</article>
+<article style="--c:var(--fol)">
+<h3>Follicule dentaire</h3>
+<p class="o">Ectomésenchyme, issu des crêtes neurales</p>
+<ul class="ch">
+<li><span>Cémentoblastes</span><i>→</i><span>Cément</span></li>
+<li><span>Fibroblastes</span><i>→</i><span>Ligament alvéolo-dentaire</span></li>
+<li><span>Ostéoblastes</span><i>→</i><span>Os alvéolaire</span></li>
+</ul>
+</article>
+</div>
+<p class="note">Schéma simplifié d’une incisive temporaire en coupe, proportions non respectées. Les âges sont indicatifs chez l’humain : ils varient selon la dent et d’un enfant à l’autre.</p>
+</div></section>
+</div>
+
+<!-- ===================== Page 2 : denture temporaire ===================== -->
+<div class="view" id="v-tmp" hidden>
+<header class="band hd"><div class="wrap">
+<h1>Développement de la denture temporaire</h1>
+<p>Des premiers germes, vers la 7e semaine in utero, à la denture complète de 20 dents vers 2 ans et demi. Sur cette hémi-arcade vue de côté, les couronnes se minéralisent, les racines s’allongent et les dents percent chacune à leur tour.</p>
+</div></header>
+<main class="band"><div class="wrap grid">
+<section class="fig">
+<div class="ager"><p><span class="agel">Âge</span><b class="agev"></b></p><p class="now"></p></div>
+<div class="stage"><svg class="ch" style="min-width:520px" role="img" aria-label="Hémi-arcades supérieure et inférieure vues de côté : les dents temporaires se forment et percent au fil de l’âge"></svg></div>
+<div class="ctl">
+<button class="prev" type="button" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z"/></svg></button>
+<button class="play" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span class="pt">Lecture</span></button>
+<button class="next" type="button" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7 1.6 1.6 8.6-8.6-8.6-8.6z"/></svg></button>
+<input class="scrub" id="scrub-tmp" type="range" min="0" max="6" step="0.01" value="0" aria-label="Position dans le développement">
+</div>
+<ol class="steps">
+<li><button type="button"><b>Germes</b>7e–11e sem. in utero</button></li>
+<li><button type="button"><b>Minéralisation</b>14e–19e sem.</button></li>
+<li><button type="button"><b>Naissance</b>0 mois</button></li>
+<li><button type="button"><b>Incisives</b>6–16 mois</button></li>
+<li><button type="button"><b>Molaires, canines</b>13–23 mois</button></li>
+<li><button type="button"><b>2es molaires</b>23–33 mois</button></li>
+<li><button type="button"><b>Denture stable</b>3–6 ans</button></li>
+</ol>
+</section>
+
+<section class="txt" aria-live="polite">
+<article>
+<p class="age">Étape 1 sur 7 · 7e–11e semaine in utero</p>
+<h2>Vingt germes se mettent en place</h2>
+<p>Sur chaque arcade, la lame dentaire forme dix bourgeons qui deviennent dix germes : deux incisives, une canine et deux molaires de chaque côté. Les germes antérieurs apparaissent les premiers ; ceux des deuxièmes molaires suivent vers la 10e semaine.</p>
+<p>Chaque germe passe par les stades de bourgeon, de cupule puis de cloche, décrits dans la page Odontogenèse. Ici, ils sont figurés en violet dans leur crypte, encore sans tissu minéralisé.</p>
+<p class="key"><b>À retenir :</b> la denture temporaire compte 2 incisives, 1 canine et 2 molaires par hémi-arcade, soit 20 dents.</p>
+</article>
+<article hidden>
+<p class="age">Étape 2 sur 7 · 14e–19e semaine in utero</p>
+<h2>Les couronnes commencent à se minéraliser</h2>
+<p>La minéralisation débute à la pointe des couronnes, dans un ordre précis : incisives centrales vers la 14e semaine, premières molaires vers la 15e–16e, incisives latérales vers la 16e, canines vers la 17e, deuxièmes molaires entre la 18e et la 19e.</p>
+<p>Dentine et émail se déposent couche après couche, de la pointe vers le collet. Les dents temporaires sont figurées en blanc bleuté : leur émail, plus fin et plus opaque, les rend plus blanches que les dents permanentes.</p>
+<p class="key"><b>À retenir :</b> une perturbation pendant la formation (fièvre forte, carence, certains médicaments comme les tétracyclines) peut marquer durablement l’émail ou la dentine.</p>
+</article>
+<article hidden>
+<p class="age">Étape 3 sur 7 · naissance</p>
+<h2>À la naissance, les dents sont cachées dans les mâchoires</h2>
+<p>Le nouveau-né n’a aucune dent visible : ses gencives forment des bourrelets fermes. Pourtant, les couronnes des incisives sont déjà bien avancées, celles des canines et des molaires en partie formées.</p>
+<p>La naissance laisse une trace dans l’émail et la dentine en cours de formation : la ligne néonatale, visible au microscope, sépare ce qui s’est formé avant et après la naissance.</p>
+<p class="key"><b>À retenir :</b> une dent déjà présente à la naissance (dent natale) est rare, environ une naissance sur 2 000 à 3 000.</p>
+</article>
+<article hidden>
+<p class="age">Étape 4 sur 7 · 6 à 16 mois</p>
+<h2>Les incisives percent en premier</h2>
+<p>La première dent visible est en général l’incisive centrale inférieure, entre 6 et 10 mois. Suivent les incisives centrales supérieures (8–12 mois), les latérales supérieures (9–13 mois) puis les latérales inférieures (10–16 mois).</p>
+<p>Une dent perce quand sa racine est formée entre la moitié et les deux tiers ; la racine s’achève environ un an plus tard. Sur le schéma, les dents en train de percer sont soulignées en couleur, comme leur nom.</p>
+<p class="key"><b>À retenir :</b> les âges varient beaucoup d’un enfant à l’autre ; quelques mois d’avance ou de retard sont fréquents.</p>
+</article>
+<article hidden>
+<p class="age">Étape 5 sur 7 · 13 à 23 mois</p>
+<h2>Premières molaires, puis canines</h2>
+<p>Les premières molaires sortent entre 13 et 19 mois, avant les canines qui sont pourtant situées devant elles dans l’arcade. Elles établissent les premiers contacts entre dents du haut et du bas, et l’enfant commence à mâcher.</p>
+<p>Les canines percent ensuite, entre 16 et 23 mois, dans l’espace laissé entre les incisives latérales et les premières molaires.</p>
+<p class="key"><b>À retenir :</b> l’ordre habituel est incisives centrales, incisives latérales, premières molaires, canines, deuxièmes molaires.</p>
+</article>
+<article hidden>
+<p class="age">Étape 6 sur 7 · 23 à 33 mois</p>
+<h2>Les deuxièmes molaires complètent la denture</h2>
+<p>Les deuxièmes molaires, les plus grandes dents temporaires, sortent entre 23 et 33 mois. La denture temporaire compte alors ses 20 dents.</p>
+<p>Les racines des dernières dents s’achèvent vers 3 ans. Sous les dents temporaires, les germes des dents permanentes, en transparence sur le schéma, grandissent déjà.</p>
+<p class="key"><b>À retenir :</b> vers 2 ans et demi à 3 ans, l’enfant a ses 20 dents de lait.</p>
+</article>
+<article hidden>
+<p class="age">Étape 7 sur 7 · 3 à 6 ans</p>
+<h2>Une denture stable jusqu’à 6 ans</h2>
+<p>De 3 à 6 ans, la denture temporaire reste stable. Des espaces entre les incisives (diastèmes) sont normaux et même favorables : ils préparent la place des incisives permanentes, plus larges.</p>
+<p>On observe souvent des espaces de primate, en avant de la canine supérieure et en arrière de la canine inférieure. La position relative des faces arrière des deuxièmes molaires (le plan terminal) guidera la mise en place des premières molaires permanentes.</p>
+<p>Dans les mâchoires, les couronnes des incisives et des premières molaires permanentes sont presque terminées.</p>
+<p class="key"><b>À retenir :</b> les dents temporaires gardent la place des dents permanentes ; une perte précoce peut entraîner un manque de place.</p>
+</article>
+</section>
+</div></main>
+
+<section class="band low"><div class="wrap">
+<h2>Les incisives d’abord, les deuxièmes molaires en dernier</h2>
+<p class="lead">Fourchettes d’éruption habituelles de chaque dent temporaire. Le trait vertical suit l’âge affiché dans l’animation.</p>
+<div class="gt"></div>
+<p class="note">Âges d’éruption : American Dental Association. Minéralisation et formation des racines : d’après Logan et Kronfeld, révisé par Lunt et Law (1974). Vue latérale schématique d’une hémi-arcade, ligne médiane à gauche ; positions et proportions approximatives.</p>
+</div></section>
+</div>
+
+<!-- ===================== Page 3 : denture permanente ===================== -->
+<div class="view" id="v-per" hidden>
+<header class="band hd"><div class="wrap">
+<h1>Développement de la denture permanente</h1>
+<p>Des germes formés avant la naissance aux dents de sagesse vers 20 ans : 32 dents se forment, dont 20 remplacent les dents temporaires. Sur le schéma, les dents temporaires sont en blanc bleuté et les dents permanentes en ivoire.</p>
+</div></header>
+<main class="band"><div class="wrap grid">
+<section class="fig">
+<div class="ager"><p><span class="agel">Âge</span><b class="agev"></b></p><p class="now"></p></div>
+<div class="stage"><svg class="ch" style="min-width:620px" role="img" aria-label="Hémi-arcades supérieure et inférieure vues de côté : les dents permanentes se forment, les dents temporaires tombent et sont remplacées"></svg></div>
+<div class="ctl">
+<button class="prev" type="button" aria-label="Étape précédente"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z"/></svg></button>
+<button class="play" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="ip" viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg><span class="pt">Lecture</span></button>
+<button class="next" type="button" aria-label="Étape suivante"><svg viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7 1.6 1.6 8.6-8.6-8.6-8.6z"/></svg></button>
+<input class="scrub" id="scrub-per" type="range" min="0" max="6" step="0.01" value="0" aria-label="Position dans le développement">
+</div>
+<ol class="steps">
+<li><button type="button"><b>Germes</b>avant la naissance</button></li>
+<li><button type="button"><b>Couronnes</b>vers 3 ans</button></li>
+<li><button type="button"><b>Dent de six ans</b>6–7 ans</button></li>
+<li><button type="button"><b>Incisives</b>7–9 ans</button></li>
+<li><button type="button"><b>Canines, prémolaires</b>9–12 ans</button></li>
+<li><button type="button"><b>2es molaires</b>11–13 ans</button></li>
+<li><button type="button"><b>Dents de sagesse</b>17–21 ans</button></li>
+</ol>
+</section>
+
+<section class="txt" aria-live="polite">
+<article>
+<p class="age">Étape 1 sur 7 · de la vie fœtale à la naissance</p>
+<h2>Les germes permanents se forment avant la naissance</h2>
+<p>Les germes des incisives et des canines permanentes naissent de la lame de remplacement, du côté lingual des germes temporaires, vers le 5e mois in utero. Les prémolaires apparaissent plus tard, sous les molaires temporaires, entre la naissance et environ 10 mois.</p>
+<p>Les molaires permanentes n’ont pas de dent temporaire à remplacer : elles naissent d’un prolongement de la lame dentaire vers l’arrière. Le germe de la première molaire se forme vers le 4e mois in utero, et sa minéralisation commence à la naissance.</p>
+<p class="key"><b>À retenir :</b> 20 dents permanentes remplacent les 20 dents temporaires ; les 12 molaires permanentes s’y ajoutent.</p>
+</article>
+<article hidden>
+<p class="age">Étape 2 sur 7 · vers 3 ans</p>
+<h2>Les couronnes se forment sous les dents de lait</h2>
+<p>Pendant que l’enfant utilise ses dents temporaires, les couronnes des incisives, des canines et des premières molaires permanentes se minéralisent dans les mâchoires. La couronne de la première molaire est achevée vers 3 ans.</p>
+<p>Les prémolaires commencent à se minéraliser entre 1 an et demi et 2 ans et demi, entre les racines des molaires temporaires. La deuxième molaire démarre vers 2 ans et demi à 3 ans.</p>
+<p class="key"><b>À retenir :</b> une infection d’une dent de lait peut atteindre le germe permanent situé juste en dessous et laisser un défaut sur son émail.</p>
+</article>
+<article hidden>
+<p class="age">Étape 3 sur 7 · 6 à 7 ans</p>
+<h2>La dent de six ans ouvre la denture mixte</h2>
+<p>La première molaire permanente perce vers 6 ans, en arrière de la deuxième molaire temporaire, sans rien remplacer. Elle est souvent prise pour une dent de lait, alors qu’elle doit durer toute la vie.</p>
+<p>Au même âge, les incisives centrales inférieures sont remplacées. Le germe permanent appuie sur la racine de la dent de lait, qui est résorbée par des cellules spécialisées, les odontoclastes ; privée de racine, la dent de lait tombe.</p>
+<p class="key"><b>À retenir :</b> de 6 à 12 ans environ, dents temporaires et permanentes cohabitent : c’est la denture mixte.</p>
+</article>
+<article hidden>
+<p class="age">Étape 4 sur 7 · 7 à 9 ans</p>
+<h2>Les incisives sont remplacées</h2>
+<p>Les incisives centrales supérieures sortent entre 7 et 8 ans, puis les latérales : inférieures entre 7 et 8 ans, supérieures entre 8 et 9 ans. Plus larges que les incisives de lait, elles occupent les espaces préparés par les diastèmes.</p>
+<p>Un écart entre les incisives centrales supérieures et des latérales un peu écartées sont normaux à cet âge (le stade du « vilain petit canard ») : ils se referment souvent quand les canines percent.</p>
+<p class="key"><b>À retenir :</b> la racine d’une dent permanente s’achève deux à trois ans après son éruption.</p>
+</article>
+<article hidden>
+<p class="age">Étape 5 sur 7 · 9 à 12 ans</p>
+<h2>Canines et prémolaires prennent le relais</h2>
+<p>La canine inférieure sort vers 9–10 ans ; les prémolaires remplacent les molaires temporaires entre 10 et 12 ans ; la canine supérieure arrive en dernier, vers 11–12 ans. Elle fait le plus long trajet dans l’os, ce qui en fait la dent la plus souvent incluse après la dent de sagesse.</p>
+<p>Les molaires temporaires sont plus larges que les prémolaires qui les remplacent. La différence, l’espace de dérive (« leeway space »), vaut environ 1 mm par côté au maxillaire et 1,7 mm à la mandibule ; la première molaire permanente avance pour l’occuper.</p>
+<p class="key"><b>À retenir :</b> garder les molaires temporaires jusqu’à leur chute naturelle préserve la place des prémolaires.</p>
+</article>
+<article hidden>
+<p class="age">Étape 6 sur 7 · 11 à 13 ans</p>
+<h2>Les deuxièmes molaires portent la denture à 28 dents</h2>
+<p>La deuxième molaire perce entre 11 et 13 ans, en arrière de la première : c’est la « dent de douze ans ». La denture permanente compte alors 28 dents, et les dernières racines s’achèvent vers 14–16 ans.</p>
+<p>Toutes les dents temporaires sont tombées. La croissance des mâchoires se poursuit et fait de la place pour les troisièmes molaires.</p>
+<p class="key"><b>À retenir :</b> ordre habituel, numéro de la dent dans l’hémi-arcade : en haut 6–1–2–4–5–3–7, en bas 6–1–2–3–4–5–7.</p>
+</article>
+<article hidden>
+<p class="age">Étape 7 sur 7 · 17 à 21 ans</p>
+<h2>Les dents de sagesse, facultatives</h2>
+<p>Les troisièmes molaires commencent à se minéraliser entre 7 et 10 ans et percent, quand elles le peuvent, entre 17 et 21 ans. Leurs racines s’achèvent jusque vers 25 ans.</p>
+<p>Ce sont les dents les plus variables : près d’un adulte sur quatre en a au moins une qui ne s’est jamais formée (agénésie), et elles restent souvent incluses faute de place.</p>
+<p class="key"><b>À retenir :</b> la denture permanente compte 2 incisives, 1 canine, 2 prémolaires et 3 molaires par hémi-arcade, soit 32 dents.</p>
+</article>
+</section>
+</div></main>
+
+<section class="band low"><div class="wrap">
+<h2>La dent de six ans ouvre la marche, la dent de sagesse la ferme</h2>
+<p class="lead">Fourchettes d’éruption habituelles de chaque dent permanente. Le trait vertical suit l’âge affiché dans l’animation.</p>
+<div class="gt"></div>
+<p class="note">Âges d’éruption : American Dental Association. Minéralisation, formation des racines et chute des dents temporaires : d’après Logan et Kronfeld, révisé par Lunt et Law (1974), valeurs moyennes. Vue latérale schématique d’une hémi-arcade, ligne médiane à gauche ; positions et proportions approximatives, sans la croissance des mâchoires.</p>
+</div></section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
